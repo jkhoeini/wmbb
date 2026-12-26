@@ -52,7 +52,9 @@
    ::cmd/commands {:cfg (ig/ref ::cfg/config)
                    :db-conn (ig/ref ::db/conn)}
    ::rec/reconcilers {:cfg (ig/ref ::cfg/config)
-                      :db-conn (ig/ref ::db/conn)}})
+                      :db-conn (ig/ref ::db/conn)}
+   ::rec/changed-entities {:db-conn (ig/ref ::db/conn)}
+   ::rec/run-reconcilers {:changed (ig/ref ::rec/reconcilers)}})
 
 
 (defn get-final-config [config]
